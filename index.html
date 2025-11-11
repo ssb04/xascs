@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yüzün Gülsün 😘</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #fff0f5, #ffe6ec);
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h2 {
+      font-size: clamp(22px, 5vw, 36px);
+      color: #c2185b;
+      margin-bottom: 40px;
+      padding: 0 10px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      font-size: clamp(16px, 4vw, 22px);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 10px;
+      min-width: 100px;
+    }
+
+    .yes-btn {
+      background-color: #43a047;
+      color: white;
+    }
+
+    .no-btn {
+      background-color: #e53935;
+      color: white;
+    }
+
+    #message {
+      display: none;
+      font-size: clamp(20px, 5vw, 28px);
+      color: white;
+      background-color: #c2185b;
+      padding: 15px 25px;
+      border-radius: 12px;
+      width: fit-content;
+      margin: auto;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 768px) {
+      .btn {
+        display: block;
+        width: 70%;
+        margin: 10px auto;
+        position: relative !important;
+        left: 0 !important;
+        top: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h2>Yüzün hep gülsün olur mu? 🌸😊</h2>
+  <button class="btn yes-btn" id="yesBtn" onclick="yesClicked()">Tamam 😍</button>
+  <button class="btn no-btn" id="noBtn" onclick="noClicked()">Hayır 😢</button>
+
+  <div id="message">İşte bu! 💖 Çünkü sen gülünce her yer aydınlanıyor 🌞</div>
+
+  <script>
+    let yesBtn = document.getElementById("yesBtn");
+    let noBtn = document.getElementById("noBtn");
+    let message = document.getElementById("message");
+    let noClickCount = 0;
+
+    let noTexts = [
+      "Ama neden üzgünsün 😢",
+      "Bak ağlatma beni şimdi 🥺",
+      "Bi güler misin ömrümmmmm 😍",
+      "Cidden mi? Gülmek sana çok yakışıyor ama bir tanemmmm😊",
+      "Hadi bi minik tebessüm her şeyimmmm😚",
+      "İnat etme nolur 😄",
+      "Gülmek bedava ya 🥰",
+      "Sana yakışmıyo somurtmak 😤",
+      "Beni üzme hadi 😢",
+      "Sadece bi kere gül 💖",
+      "Bak şimdi sen de gülüyorsun bence dimi karımmm😏",
+      "Hadi kabul et güzelim 😊",
+      "Yüzün gülünce dünya güzelleşiyo 😍"
+    ];
+
+    function noClicked() {
+      if (noClickCount < noTexts.length) {
+        noBtn.innerText = noTexts[noClickCount];
+      } else {
+        noBtn.innerText = "Tamam sustum ama sen yine de gül be 😅";
+      }
+      noClickCount++;
+
+      // mobilde sabit kalması için sadece geniş ekranlarda kaçır
+      if (window.innerWidth > 768) {
+        let x = Math.random() * (window.innerWidth - 120);
+        let y = Math.random() * (window.innerHeight - 120);
+        noBtn.style.position = "absolute";
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+      }
+
+      // evet butonu büyüsün
+      let scaleSize = 1 + noClickCount * 0.15;
+      yesBtn.style.transform = `scale(${scaleSize})`;
+    }
+
+    function yesClicked() {
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      document.querySelector("h2").style.display = "none";
+      message.style.display = "block";
+    }
+  </script>
+</body>
+</html>
